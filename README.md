@@ -14,8 +14,8 @@
 
 - **Netlify (Primary):** `https://<your-netlify-site>.netlify.app` *(update after deploying)*
 - **Vercel (Backup):** `https://<your-vercel-site>.vercel.app` *(update after deploying)*
-- **GitHub Repository:** `https://github.com/url-700/Rock_Paper-`
-- **GitHub Pages:** `https://url-700.github.io/Rock_Paper-/` *(enable Pages in repo Settings → Pages)*
+- **GitHub Repository:** `https://github.com/url-700/Rock_Paper`
+- **GitHub Pages:** `https://url-700.github.io/Rock_Paper/` *(enable Pages in repo Settings → Pages)*
 
 ## Problem Statement
 
