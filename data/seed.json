@@ -1,0 +1,53 @@
+{
+  "project": {
+    "title": "Rock Paper Scissors",
+    "rollNo": "25BCS230",
+    "studentName": "LITHEESH N",
+    "batch": "2025-2028",
+    "semester": "III"
+  },
+  "moves": [
+    {
+      "id": "rock",
+      "label": "Rock",
+      "key": "R",
+      "beats": "scissors",
+      "losesTo": "paper",
+      "tagline": "Crushes Scissors"
+    },
+    {
+      "id": "paper",
+      "label": "Paper",
+      "key": "P",
+      "beats": "rock",
+      "losesTo": "scissors",
+      "tagline": "Covers Rock"
+    },
+    {
+      "id": "scissors",
+      "label": "Scissors",
+      "key": "S",
+      "beats": "paper",
+      "losesTo": "rock",
+      "tagline": "Cuts Paper"
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "easy",
+      "label": "Easy",
+      "description": "Picks uniformly at random every round."
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "description": "70% random moves, 30% counter to your most frequent move."
+    },
+    {
+      "id": "hard",
+      "label": "Hard",
+      "description": "Uses Markov-style sequence prediction (last-3 and last-2 move history) and explains its reasoning."
+    }
+  ],
+  "matchFormats": [3, 5, 7]
+}

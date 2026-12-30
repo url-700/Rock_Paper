@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Rock Paper Scissors against a transparent predictive AI with Easy, Medium, and Hard Markov modes, animated 3-count reveals, and persistent statistics.">
+  <title>Rock Paper Scissors — Predictive AI Arena</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to game arena</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img class="brand-mark" src="./assets/icons/favicon.svg" alt="Rock Paper Scissors logo" width="32" height="32">
+        <span>RPS Arena</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html" aria-current="page">Play</a>
+        <a class="nav-link" href="./pages/stats.html">Stats</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="true" aria-label="Toggle sound effects" title="Toggle sound">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="sr-only">Sound</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="sr-only">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="stack-lg">
+      <section class="sr-only">
+        <h1>Rock Paper Scissors — Predictive AI Arena</h1>
+      </section>
+
+      <!-- Controls Bar -->
+      <section class="card controls-bar" aria-label="Match settings">
+        <div class="control-group">
+          <label class="control-label" for="player-name-input">Player Name</label>
+          <form id="player-name-form" class="name-form">
+            <input
+              id="player-name-input"
+              class="text-input"
+              type="text"
+              maxlength="20"
+              placeholder="Enter your name"
+              autocomplete="nickname"
+              aria-describedby="name-save-note"
+            >
+            <button class="btn btn-sm" type="submit">Save</button>
+          </form>
+          <span id="name-save-note" class="sr-only">Saved locally in your browser.</span>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" id="difficulty-label">AI Difficulty</span>
+          <div class="segmented" role="group" aria-labelledby="difficulty-label">
+            <button type="button" class="seg-btn" data-difficulty="easy" aria-pressed="false">Easy</button>
+            <button type="button" class="seg-btn" data-difficulty="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="seg-btn" data-difficulty="hard" aria-pressed="true">Hard</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" id="format-label">Match Format</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="seg-btn" data-best-of="3" aria-pressed="false">Bo3</button>
+            <button type="button" class="seg-btn" data-best-of="5" aria-pressed="true">Bo5</button>
+            <button type="button" class="seg-btn" data-best-of="7" aria-pressed="false">Bo7</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Arena + Round Log Grid -->
+      <div class="arena-layout stack-lg">
+        <!-- Duel Arena Card -->
+        <section class="card arena-card" aria-label="Game arena">
+          <div class="scoreboard">
+            <div class="score-side">
+              <span id="player-name-display" class="score-name">Player</span>
+              <span id="player-score" class="score-value">0</span>
+              <div id="player-pips" class="win-pips" aria-hidden="true"></div>
+            </div>
+
+            <div class="score-center">
+              <span id="round-pill" class="round-pill">Round 0</span>
+              <span id="format-meta" class="format-meta">First to 3 wins</span>
+            </div>
+
+            <div class="score-side ai-side">
+              <span id="ai-name-display" class="score-name">Hard AI</span>
+              <span id="ai-score" class="score-value">0</span>
+              <div id="ai-pips" class="win-pips" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div id="duel-stage" class="duel-stage" aria-label="Throw reveal stage">
+            <div class="fighter-slot player-slot">
+              <div id="player-hand-frame" class="hand-frame"></div>
+              <span class="fighter-label">You</span>
+              <span id="player-move-label" class="fighter-move-name">Ready</span>
+            </div>
+
+            <div class="vs-badge" aria-hidden="true">VS</div>
+
+            <div class="fighter-slot ai-slot">
+              <div id="ai-hand-frame" class="hand-frame"></div>
+              <span class="fighter-label">Computer</span>
+              <span id="ai-move-label" class="fighter-move-name">Ready</span>
+            </div>
+
+            <div id="countdown-overlay" class="countdown-overlay" aria-hidden="true">
+              <span id="countdown-word" class="countdown-word">Rock…</span>
+            </div>
+          </div>
+
+          <!-- Accessible Result Announcement -->
+          <div id="result-panel" class="result-panel" role="status" aria-live="polite" aria-atomic="true">
+            <p id="result-headline" class="result-headline">Make your opening move</p>
+            <p id="result-detail" class="result-detail">Pick Rock, Paper, or Scissors below to start a Best-of-5 match.</p>
+            <div id="ai-reasoning" class="ai-reasoning">
+              <span class="ai-badge">AI</span>
+              <span id="ai-reasoning-text">Hard mode analyzes your last-3 and last-2 move sequences and explains every decision.</span>
+            </div>
+          </div>
+
+          <!-- Move Selection -->
+          <div class="choices-section">
+            <div class="choices-header">
+              <span class="control-label">Choose your throw</span>
+              <span class="key-hint">Click to throw · or press R / P / S then Enter</span>
+            </div>
+
+            <div class="choices-grid" role="group" aria-label="Move choices">
+              <button type="button" class="move-btn" data-move="rock" aria-label="Rock (press R)">
+                <span class="kbd-chip" aria-hidden="true">R</span>
+                <span class="move-icon-slot" data-icon="rock"></span>
+                <span class="move-name">Rock</span>
+                <span class="move-sub">Beats Scissors</span>
+              </button>
+
+              <button type="button" class="move-btn" data-move="paper" aria-label="Paper (press P)">
+                <span class="kbd-chip" aria-hidden="true">P</span>
+                <span class="move-icon-slot" data-icon="paper"></span>
+                <span class="move-name">Paper</span>
+                <span class="move-sub">Beats Rock</span>
+              </button>
+
+              <button type="button" class="move-btn" data-move="scissors" aria-label="Scissors (press S)">
+                <span class="kbd-chip" aria-hidden="true">S</span>
+                <span class="move-icon-slot" data-icon="scissors"></span>
+                <span class="move-name">Scissors</span>
+                <span class="move-sub">Beats Paper</span>
+              </button>
+            </div>
+
+            <div id="confirm-bar" class="confirm-bar" hidden>
+              <span>Selected: <strong id="selected-move-text">Rock</strong></span>
+              <button id="confirm-throw-btn" type="button" class="btn btn-primary btn-sm">Throw (Enter)</button>
+            </div>
+          </div>
+
+          <div class="arena-footer-actions">
+            <button id="new-match-btn" type="button" class="btn btn-sm">Restart Match</button>
+            <a class="btn btn-sm" href="./pages/stats.html">View Full Stats →</a>
+          </div>
+        </section>
+
+        <!-- Round Log Card -->
+        <aside class="card log-card" aria-label="Current match round log">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Transparency</p>
+              <h2 class="card-title">Round Log</h2>
+            </div>
+            <span id="log-count-pill" class="round-pill">0 rounds</span>
+          </div>
+
+          <ol id="round-log" class="round-log">
+            <li class="empty-state">Your rounds and the AI's exact reasoning will appear here as you play.</li>
+          </ol>
+        </aside>
+      </div>
+
+      <!-- Quick Lifetime Stats Strip -->
+      <section aria-label="Lifetime quick stats">
+        <div class="quick-stats">
+          <article class="stat-tile">
+            <p class="stat-label">Win Rate</p>
+            <p id="quick-win-rate" class="stat-value">0%</p>
+            <p id="quick-games" class="stat-note">0 rounds played</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">Current Streak</p>
+            <p id="quick-streak" class="stat-value">0</p>
+            <p id="quick-best-streak" class="stat-note">Best: 0</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">Favourite Move</p>
+            <p id="quick-fav-move" class="stat-value">—</p>
+            <p class="stat-note">Most thrown</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">Hard AI Accuracy</p>
+            <p id="quick-ai-acc" class="stat-value">—</p>
+            <p id="quick-ai-note" class="stat-note">Play Hard mode</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Match End Modal -->
+  <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div>
+        <p id="modal-eyebrow" class="eyebrow">Match Complete</p>
+        <h2 id="modal-title" class="modal-title">You won the match!</h2>
+        <p id="modal-subtitle" class="page-subtitle">Best of 5 vs Hard AI</p>
+      </div>
+
+      <div class="modal-score-box">
+        <div>
+          <p id="modal-player-name" class="eyebrow">Player</p>
+          <p id="modal-player-score" class="modal-score-num">3</p>
+        </div>
+        <span class="vs-badge" aria-hidden="true">FINAL</span>
+        <div>
+          <p id="modal-ai-name" class="eyebrow">Hard AI</p>
+          <p id="modal-ai-score" class="modal-score-num">1</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="control-label">Round Breakdown</p>
+        <div id="modal-summary-strip" class="summary-strip"></div>
+      </div>
+
+      <p id="modal-draw-note" class="page-subtitle"></p>
+
+      <div class="modal-actions">
+        <button id="play-again-btn" type="button" class="btn btn-primary">Play Again (Enter)</button>
+        <button id="download-card-btn" type="button" class="btn">Save Summary Card</button>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-sm" href="./pages/stats.html">Inspect Stats</a>
+        <button id="close-modal-btn" type="button" class="btn btn-sm">Review Round Log</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="share-canvas" class="hidden-canvas" width="900" height="520" aria-hidden="true"></canvas>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Rock Paper Scissors · <strong>LITHEESH N (25BCS230)</strong> · KGCAS Batch 2025–28</p>
+      <div class="footer-links">
+        <a href="./index.html">Play</a>
+        <a href="./pages/stats.html">Stats</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/game-engine.js" defer></script>
+  <script src="./js/ai.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/sound.js" defer></script>
+  <script src="./js/icons.js" defer></script>
+  <script src="./js/ui.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

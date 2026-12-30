@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Responsive Media Queries Only
+   Breakpoints: 768px (tablet) · 1024px (laptop) · 1440px (desktop)
+   ========================================================================== */
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-6);
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav {
+    order: 0;
+    width: auto;
+  }
+
+  .nav-link {
+    flex: initial;
+    padding-inline: var(--space-4);
+  }
+
+  .controls-bar {
+    grid-template-columns: 1.2fr 1fr 0.9fr;
+    align-items: end;
+    gap: var(--space-4);
+  }
+
+  .arena-card {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .duel-stage {
+    padding: var(--space-4) var(--space-6);
+    min-height: 11.5rem;
+  }
+
+  .hand-frame {
+    width: 6.25rem;
+    height: 6.25rem;
+  }
+
+  .hand-frame .hand-svg {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .score-value {
+    font-size: var(--text-2xl);
+  }
+
+  .move-btn {
+    padding: var(--space-3) var(--space-3);
+    gap: var(--space-1);
+  }
+
+  .move-btn .hand-svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .move-name {
+    font-size: var(--text-base);
+  }
+
+  .move-sub {
+    display: block;
+  }
+
+  .quick-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stats-kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hard-accuracy-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* Laptop (1024px and up) */
+@media (min-width: 1024px) {
+  .arena-layout {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .hand-frame {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .hand-frame .hand-svg {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .log-card {
+    max-height: 36rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .round-log {
+    overflow-y: auto;
+    padding-right: var(--space-1);
+  }
+}
+
+/* Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 70rem;
+  }
+
+  main {
+    padding-block: var(--space-8) var(--space-10);
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

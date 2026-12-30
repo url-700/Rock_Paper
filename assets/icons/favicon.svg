@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rock Paper Scissors icon">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#18181b"/>
+  <rect x="8" y="8" width="48" height="48" rx="10" fill="#f7f4ee"/>
+  <path d="M22 40V22a3 3 0 0 1 6 0v10m0-8V18a3 3 0 0 1 6 0v14m0-4a3 3 0 0 1 6 0v10c0 7-4 12-11 12-5 0-9-3-10-8l-3-7a2.8 2.8 0 0 1 4.8-2.8L22 36Z" fill="#c83e37" stroke="#18181b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

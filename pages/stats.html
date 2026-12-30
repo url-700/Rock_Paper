@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your Rock Paper Scissors lifetime statistics, move distribution, streaks, match history, and Hard AI prediction accuracy.">
+  <title>Statistics — Rock Paper Scissors</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to statistics</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-mark" src="../assets/icons/favicon.svg" alt="Rock Paper Scissors logo" width="32" height="32">
+        <span>RPS Arena</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Play</a>
+        <a class="nav-link" href="./stats.html" aria-current="page">Stats</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="sr-only">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="stack-lg">
+      <section class="page-intro">
+        <p class="eyebrow">Honest Analytics</p>
+        <h1 class="page-title">Performance Statistics</h1>
+        <p class="page-subtitle">All data is saved locally in your browser via <code>localStorage</code>. Reset any time before starting a fresh demo.</p>
+      </section>
+
+      <!-- Lifetime KPIs -->
+      <section class="stats-kpi-grid" aria-label="Lifetime summary">
+        <article class="stat-tile">
+          <p class="stat-label">Total Rounds</p>
+          <p id="stat-games" class="stat-value">0</p>
+          <p id="stat-matches" class="stat-note">0 matches finished</p>
+        </article>
+        <article class="stat-tile">
+          <p class="stat-label">Record (W / L / D)</p>
+          <p id="stat-wld" class="stat-value">0 / 0 / 0</p>
+          <p id="stat-win-pct" class="stat-note">0% overall win rate</p>
+        </article>
+        <article class="stat-tile">
+          <p class="stat-label">Favourite Move</p>
+          <p id="stat-fav-move" class="stat-value">—</p>
+          <p id="stat-fav-note" class="stat-note">Throw a round to track</p>
+        </article>
+        <article class="stat-tile">
+          <p class="stat-label">Win Streak</p>
+          <p id="stat-streak" class="stat-value">0</p>
+          <p id="stat-best" class="stat-note">Longest streak: 0</p>
+        </article>
+      </section>
+
+      <!-- Move Distribution -->
+      <section class="card" aria-label="Move distribution">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Habits</p>
+            <h2 class="card-title">Move Distribution</h2>
+          </div>
+          <span id="stat-total-throws" class="round-pill">0 throws</span>
+        </div>
+
+        <div id="move-bars" class="bar-chart"></div>
+      </section>
+
+      <!-- Hard AI Accuracy -->
+      <section class="card" aria-label="Hard AI accuracy">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Predictive Model</p>
+            <h2 class="card-title">Hard AI Accuracy Against You</h2>
+          </div>
+          <span class="round-pill">Markov (last-3 / last-2)</span>
+        </div>
+
+        <div class="hard-accuracy-grid">
+          <article class="stat-tile">
+            <p class="stat-label">Prediction Accuracy</p>
+            <p id="hard-acc" class="stat-value">—</p>
+            <p id="hard-pred-count" class="stat-note">0 / 0 correct guesses</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">Hard AI Win Rate</p>
+            <p id="hard-ai-win" class="stat-value">—</p>
+            <p class="stat-note">Decisive rounds only</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">Hard Rounds</p>
+            <p id="hard-rounds" class="stat-value">0</p>
+            <p class="stat-note">Total played</p>
+          </article>
+          <article class="stat-tile">
+            <p class="stat-label">AI W / L / D</p>
+            <p id="hard-wld" class="stat-value">0 / 0 / 0</p>
+            <p class="stat-note">AI perspective</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Match History -->
+      <section class="card" aria-label="Recent match history">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Completed Matches</p>
+            <h2 class="card-title">Recent History</h2>
+          </div>
+          <button id="reset-stats-btn" type="button" class="btn btn-danger btn-sm">Reset All Stats</button>
+        </div>
+
+        <div id="match-history-container"></div>
+        <p id="reset-status" class="stat-note reset-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Rock Paper Scissors · <strong>LITHEESH N (25BCS230)</strong> · KGCAS Batch 2025–28</p>
+      <div class="footer-links">
+        <a href="../index.html">Play</a>
+        <a href="./stats.html">Stats</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/game-engine.js" defer></script>
+  <script src="../js/storage.js" defer></script>
+  <script src="../js/icons.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/stats-page.js" defer></script>
+</body>
+</html>
